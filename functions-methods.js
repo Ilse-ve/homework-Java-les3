@@ -9,8 +9,12 @@
 // getEmailDomain("t.mellink@novi.nl") geeft novi.nl
 // getEmailDomain("a.wiersma@outlook.com") geeft outlook.com
 
-
-
+//function getEmailDomain(email) {
+   //return  email
+//}
+//const email = getEmailDomain("n.eeken@novi-education.nl")
+//const domeinNaam = email.split("@")
+//console.log(domeinNaam[1])
 
 /* Opdracht  2 */
 // Schrijf een functie genaamd typeOfEmail, die een emailadres verwacht. De functie checkt of het emailadres een novi domein heeft (medewerker), een novi-education domein (student), of extern domein (zoals gmail of outlook)
@@ -20,7 +24,18 @@
 // typeOfEmail("novi.nlaapjesk@outlook.com") geeft geeft "Extern" <-- deze moet het ook doen!
 // typeOfEmail("a.wiersma@outlook.com") geeft "Extern"
 
+function getEmailDomain(email) {
+    return  email
+}
+const emailadres = getEmailDomain("novi.nlaapjes@outlook.com")
+const domeinNaam = emailadres.split("@")
+console.log(domeinNaam[1])
 
+if (domeinNaam[1] === "novi-education.nl") {
+    console.log("Student")
+} else if (domeinNaam[1] === "novi.nl") {
+    console.log("Medewerker")
+} else {console.log("Extern")}
 
 /* Opdracht  3 */
 // Schrijf een functie genaamd checkEmailValidity, die een emailadres verwacht en checkt of het emailadres valide is. De functie returned true of false, afhankelijk van de uitkomst.
@@ -34,3 +49,16 @@
 // checkEmailValidity("n.eekenanovi.nl") geeft false - want geen @
 // checkEmailValidity("n.eeken@novinl.") geeft false - want de punt mag niet als laatst
 // checkEmailValidity("tessmellink@novi,nl") geeft false - want er staat een komma in
+//emailAdresCheck.includes("@") === true,
+
+    function checkEmailValidity(emailAdres) {
+return emailAdres
+}
+const emailAdresCheck = checkEmailValidity("n.eeken@novinl.")
+if (emailAdresCheck.includes(",")){
+    console.log(false)
+} if (emailAdresCheck.includes("@", ".")) {
+    console.log(true)
+} if (emailAdresCheck.endsWith(".")) {
+    console.log(false)
+}
